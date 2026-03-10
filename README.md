@@ -34,7 +34,7 @@ An interactive web application built with Streamlit that exposes the models from
 1. Open your terminal in the root folder.
 2. Run the following command:
    ```bash
-   streamlit run app.py
+   python -m streamlit run app.py
    ```
 3. A new browser window should automatically open pointing to `http://localhost:8501`.
 
