@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boston Housing — AI Price Predictor</title>
+  <meta name="description"
+    content="Predict Boston housing prices with machine learning. Compare 4 models: Linear Regression, Decision Tree, Random Forest, and Gradient Boosting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">🏠</span>
+        <span class="logo-text">BostonAI</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#predict">Predict</a></li>
+        <li><a href="#models">Models</a></li>
+        <li><a href="#charts">Analytics</a></li>
+        <li><a href="#explorer">Data</a></li>
+      </ul>
+      <div class="theme-toggle-wrap">
+        <span class="theme-icon moon" title="Dark mode">🌙</span>
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode"
+          aria-label="Toggle theme"></button>
+        <span class="theme-icon sun" title="Light mode">☀️</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <div class="hero-particles" id="particles"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered · 4 ML Models · Real Boston Data
+      </div>
+      <h1 class="hero-title">
+        Predict Boston<br />
+        <span class="gradient-text">Home Prices</span><br />
+        with Machine Learning
+      </h1>
+      <p class="hero-subtitle">
+        Enter house features and get instant price predictions powered by
+        Linear Regression, Decision Tree, Random Forest &amp; Gradient Boosting.
+      </p>
+      <div class="hero-cta">
+        <a href="#predict" class="btn-primary">Start Predicting →</a>
+        <a href="#models" class="btn-ghost">View Models</a>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-num">490</span>
+          <span class="stat-label">Data Points</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num">4</span>
+          <span class="stat-label">ML Models</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-num" id="hero-best-r2">—</span>
+          <span class="stat-label">Best R² Score</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ PREDICT ═══════════════════ -->
+  <section class="section" id="predict">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">🔮 Prediction Engine</div>
+        <h2 class="section-title">Enter House Details</h2>
+        <p class="section-sub">Adjust the sliders and choose a model to get an instant price estimate.</p>
+      </div>
+
+      <div class="predict-layout">
+        <!-- Input Panel -->
+        <div class="predict-form glass-card reveal">
+          <!-- Model Selector -->
+          <div class="form-group">
+            <label class="form-label" for="model-select">
+              <span class="label-icon">🧠</span> ML Model
+            </label>
+            <div class="select-wrap">
+              <select id="model-select" class="styled-select">
+                <option value="Linear Regression">Linear Regression</option>
+                <option value="Decision Tree">Decision Tree (GridSearchCV)</option>
+                <option value="Random Forest" selected>Random Forest ⭐</option>
+                <option value="Gradient Boosting">Gradient Boosting</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- RM Slider -->
+          <div class="form-group">
+            <label class="form-label" for="slider-rm">
+              <span class="label-icon">🏠</span> RM — Average Rooms
+              <span class="label-value" id="val-rm">6.0</span>
+            </label>
+            <div class="slider-track">
+              <input type="range" id="slider-rm" class="slider" min="3.56" max="8.78" step="0.05" value="6.0" />
+              <div class="slider-fill" id="fill-rm"></div>
+            </div>
+            <div class="slider-limits">
+              <span>3.56</span><span>8.78</span>
+            </div>
+          </div>
+
+          <!-- LSTAT Slider -->
+          <div class="form-group">
+            <label class="form-label" for="slider-lstat">
+              <span class="label-icon">📊</span> LSTAT — % Lower-Status
+              <span class="label-value" id="val-lstat">10.0</span>
+            </label>
+            <div class="slider-track">
+              <input type="range" id="slider-lstat" class="slider" min="1.73" max="37.97" step="0.1" value="10.0" />
+              <div class="slider-fill" id="fill-lstat"></div>
+            </div>
+            <div class="slider-limits">
+              <span>1.73</span><span>37.97</span>
+            </div>
+          </div>
+
+          <!-- PTRATIO Slider -->
+          <div class="form-group">
+            <label class="form-label" for="slider-ptratio">
+              <span class="label-icon">📚</span> PTRATIO — Pupil-Teacher Ratio
+              <span class="label-value" id="val-ptratio">15.0</span>
+            </label>
+            <div class="slider-track">
+              <input type="range" id="slider-ptratio" class="slider" min="12.6" max="22.0" step="0.1" value="15.0" />
+              <div class="slider-fill" id="fill-ptratio"></div>
+            </div>
+            <div class="slider-limits">
+              <span>12.6</span><span>22.0</span>
+            </div>
+          </div>
+
+          <button class="btn-predict" id="btn-predict" onclick="predict()">
+            <span class="btn-text">Predict Price</span>
+            <span class="btn-loader hidden" id="btn-loader">●●●</span>
+          </button>
+        </div>
+
+        <!-- Result Panel -->
+        <div class="predict-result">
+          <div class="result-card glass-card reveal" id="result-card">
+            <div class="result-empty" id="result-empty">
+              <div class="result-empty-icon">💰</div>
+              <p>Enter house features and click <strong>Predict Price</strong> to see the estimate.</p>
+            </div>
+            <div class="result-filled hidden" id="result-filled">
+              <div class="result-badge" id="result-model-badge">Random Forest</div>
+              <div class="result-label">Estimated Home Price</div>
+              <div class="result-price" id="result-price">$0</div>
+              <div class="result-metrics">
+                <div class="result-metric">
+                  <span class="rm-label">R²</span>
+                  <span class="rm-val" id="res-r2">—</span>
+                </div>
+                <div class="result-metric">
+                  <span class="rm-label">RMSE</span>
+                  <span class="rm-val" id="res-rmse">—</span>
+                </div>
+                <div class="result-metric">
+                  <span class="rm-label">MAE</span>
+                  <span class="rm-val" id="res-mae">—</span>
+                </div>
+              </div>
+              <div class="result-inputs" id="result-inputs"></div>
+            </div>
+          </div>
+
+          <!-- Price gauge indicator -->
+          <div class="price-gauge glass-card reveal" id="price-gauge-card">
+            <div class="gauge-label">Price Range Indicator</div>
+            <div class="gauge-bar">
+              <div class="gauge-fill" id="gauge-fill"></div>
+              <div class="gauge-pointer" id="gauge-pointer"></div>
+            </div>
+            <div class="gauge-labels">
+              <span>$100K</span><span>$550K</span><span>$1M+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MODELS DASHBOARD ═══════════════════ -->
+  <section class="section section-alt" id="models">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">🧠 Model Performance</div>
+        <h2 class="section-title">Compare ML Models</h2>
+        <p class="section-sub">Trained on 80% of the dataset, evaluated on a 20% holdout test set.</p>
+      </div>
+      <div class="models-grid" id="models-grid">
+        <!-- Cards injected by JS -->
+        <div class="model-skeleton glass-card"></div>
+        <div class="model-skeleton glass-card"></div>
+        <div class="model-skeleton glass-card"></div>
+        <div class="model-skeleton glass-card"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CHARTS ═══════════════════ -->
+  <section class="section" id="charts">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">📈 Analytics</div>
+        <h2 class="section-title">Performance Analytics</h2>
+        <p class="section-sub">Deep-dive into model accuracy and feature contributions.</p>
+      </div>
+
+      <div class="charts-grid">
+        <!-- Model Comparison Chart -->
+        <div class="chart-card glass-card reveal">
+          <div class="chart-header">
+            <h3>Model R² Comparison</h3>
+            <p>Higher is better (max = 1.0)</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-r2"></canvas>
+          </div>
+        </div>
+
+        <!-- Actual vs Predicted -->
+        <div class="chart-card glass-card reveal">
+          <div class="chart-header">
+            <h3>Actual vs Predicted</h3>
+            <div class="chart-model-switch">
+              <select id="avp-model-select" class="mini-select" onchange="loadActualVsPredicted()">
+                <option value="Linear Regression">Linear Regression</option>
+                <option value="Decision Tree">Decision Tree</option>
+                <option value="Random Forest" selected>Random Forest</option>
+                <option value="Gradient Boosting">Gradient Boosting</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-avp"></canvas>
+          </div>
+        </div>
+
+        <!-- Feature Importance -->
+        <div class="chart-card glass-card reveal">
+          <div class="chart-header">
+            <h3>Feature Importance</h3>
+            <div class="chart-model-switch">
+              <select id="fi-model-select" class="mini-select" onchange="loadFeatureImportance()">
+                <option value="Decision Tree">Decision Tree</option>
+                <option value="Random Forest" selected>Random Forest</option>
+                <option value="Gradient Boosting">Gradient Boosting</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-wrap chart-wrap-sm">
+            <canvas id="chart-fi"></canvas>
+          </div>
+        </div>
+
+        <!-- RMSE & MAE Comparison -->
+        <div class="chart-card glass-card reveal">
+          <div class="chart-header">
+            <h3>Error Comparison</h3>
+            <p>RMSE &amp; MAE (lower is better)</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-error"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ DATA EXPLORER ═══════════════════ -->
+  <section class="section section-alt" id="explorer">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">🔬 Data Explorer</div>
+        <h2 class="section-title">Explore the Dataset</h2>
+        <p class="section-sub">490 real Boston housing records. Visualize how each feature correlates with price.</p>
+      </div>
+
+      <div class="explorer-layout">
+        <!-- Stats Cards -->
+        <div class="stats-grid reveal" id="stats-grid">
+          <!-- injected by JS -->
+        </div>
+
+        <!-- Scatter Plots -->
+        <div class="scatter-grid">
+          <div class="chart-card glass-card reveal">
+            <div class="chart-header">
+              <h3>RM vs Price</h3>
+            </div>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="scatter-rm"></canvas></div>
+          </div>
+          <div class="chart-card glass-card reveal">
+            <div class="chart-header">
+              <h3>LSTAT vs Price</h3>
+            </div>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="scatter-lstat"></canvas></div>
+          </div>
+          <div class="chart-card glass-card reveal">
+            <div class="chart-header">
+              <h3>PTRATIO vs Price</h3>
+            </div>
+            <div class="chart-wrap chart-wrap-sm"><canvas id="scatter-ptratio"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="logo-icon">🏠</span>
+          <span class="logo-text">BostonAI</span>
+        </div>
+        <p class="footer-text">
+          Built with Flask · scikit-learn · Chart.js<br />
+          Boston Housing Dataset · 4 ML Models
+        </p>
+        <div class="footer-chips">
+          <span class="chip">Linear Regression</span>
+          <span class="chip">Decision Tree</span>
+          <span class="chip">Random Forest</span>
+          <span class="chip">Gradient Boosting</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Error Toast -->
+  <div class="toast" id="toast">
+    <span id="toast-msg">Server offline. Start the Flask backend first.</span>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
