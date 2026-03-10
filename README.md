@@ -5,7 +5,8 @@ This repository contains machine learning models and applications for predicting
 ## Repository Overview
 
 ### Root Directory
-- **`boston_housing.ipynb` / `boston_housing_model.ipynb`**: Jupyter notebooks containing the data exploration, feature analysis, and the machine learning model training pipeline. Four models are explored: Linear Regression, Decision Tree (GridSearchCV), Random Forest, and Gradient Boosting.
+- **`boston_housing_model.ipynb`**: This notebook contains the data exploration, feature analysis, and the machine learning model training pipeline that are used to power both the Streamlit and Fullstack applications. Four models are explored: Linear Regression, Decision Tree (GridSearchCV), Random Forest, and Gradient Boosting.
+- **`boston_housing.ipynb`**: This notebook is specifically designated for answering questions related to the dataset and the project.
 - **`app.py`**: A complete **Streamlit** interactive web application that exposes the models from the notebooks in an easy-to-use visual dashboard.
 - **`housing.csv`**: The main dataset used to train and test the models.
 - **`visuals.py`**: A helper script utilized in the notebooks containing functions for visualizing the data and model metrics.
