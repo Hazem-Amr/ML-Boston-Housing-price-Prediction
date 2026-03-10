@@ -2,6 +2,25 @@
 
 This repository contains machine learning models and applications for predicting Boston housing prices using three main features: `RM` (Average rooms), `LSTAT` (% lower-status workers), and `PTRATIO` (Student-to-teacher ratio).
 
+## Repository Structure
+
+```text
+ML Boston Housing price Prediction/
+├── boston_housing_app/
+│   ├── backend/
+│   │   ├── app.py            ← Flask REST API
+│   │   └── requirements.txt
+│   └── frontend/
+│       ├── index.html        ← Single-page application
+│       ├── css/style.css     ← Theme styles
+│       └── js/main.js        ← API calls & dynamic charts
+├── app.py                    ← Streamlit Web Dashboard
+├── boston_housing.ipynb      ← Notebook for answering questions
+├── boston_housing_model.ipynb← Main ML model training pipeline
+├── housing.csv               ← Dataset
+└── visuals.py                ← Helper script for data visualization
+```
+
 ## Project Components
 
 ### 1. Model Training & Analysis (Notebooks)
